@@ -11,7 +11,7 @@ import {
   DESIGN_SYSTEM_TITLE,
 } from "@/design-system/reference/useDesignSystemMetadata";
 import { projectOgImage, projectPageDescription, projectPageTitle } from "@/lib/projectMeta";
-import { ABOUT_DESCRIPTION, ABOUT_TITLE, HOME_DESCRIPTION, HOME_TITLE } from "@/lib/siteMeta";
+import { ABOUT_DESCRIPTION, ABOUT_TITLE, ARCHIVE_ORIGIN, HOME_DESCRIPTION, HOME_TITLE } from "@/lib/siteMeta";
 import {
   PAGE_DESCRIPTION as ORYNE_PRIVACY_DESCRIPTION,
   PAGE_TITLE as ORYNE_PRIVACY_TITLE,
@@ -43,8 +43,14 @@ export const ROUTES: readonly RouteMeta[] = [
     sitemap: false,
   },
   { path: "/resume", title: RESUME_PAGE_TITLE, description: RESUME_DESCRIPTION },
-  { path: "/studio", title: STUDIO_PAGE_TITLE, description: STUDIO_HEADLINE },
-  { path: "/design-system", title: DESIGN_SYSTEM_TITLE, description: DESIGN_SYSTEM_DESCRIPTION },
+  // Only this site has these two; www redirects them here.
+  { path: "/studio", title: STUDIO_PAGE_TITLE, description: STUDIO_HEADLINE, origin: ARCHIVE_ORIGIN },
+  {
+    path: "/design-system",
+    title: DESIGN_SYSTEM_TITLE,
+    description: DESIGN_SYSTEM_DESCRIPTION,
+    origin: ARCHIVE_ORIGIN,
+  },
   ...projectRoutes,
   { path: "/oryne/support", title: ORYNE_SUPPORT_TITLE, description: ORYNE_SUPPORT_DESCRIPTION },
   { path: "/oryne/privacy", title: ORYNE_PRIVACY_TITLE, description: ORYNE_PRIVACY_DESCRIPTION },

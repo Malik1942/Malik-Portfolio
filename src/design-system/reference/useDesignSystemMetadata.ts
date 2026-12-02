@@ -1,7 +1,8 @@
 import { useEffect } from "react";
+import { ARCHIVE_ORIGIN } from "@/lib/siteMeta";
 
 export const DESIGN_SYSTEM_TITLE = "Design System · Malik Zhang";
-export const DESIGN_SYSTEM_CANONICAL = "https://www.malikzhang.com/design-system";
+export const DESIGN_SYSTEM_CANONICAL = `${ARCHIVE_ORIGIN}/design-system`;
 export const DESIGN_SYSTEM_DESCRIPTION =
   "Malik Zhang's living portfolio design reference: curated foundations, production components, responsive patterns, and standards-aligned design tokens.";
 

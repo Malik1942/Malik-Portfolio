@@ -9,6 +9,12 @@
  * prerendered page the visit started from.
  */
 export const SITE_ORIGIN = "https://www.malikzhang.com";
+/**
+ * This site now lives at v1.malikzhang.com, and www serves the new portfolio.
+ * Pages only this site has (Studio, the design system) are canonical here,
+ * and www redirects them here; the rest stay canonical at www.
+ */
+export const ARCHIVE_ORIGIN = "https://v1.malikzhang.com";
 export const SITE_NAME = "Malik Zhang";
 
 export const HOME_TITLE = "Malik Zhang – Product Designer | Seattle | UW MHCI+D";
