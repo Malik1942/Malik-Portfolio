@@ -11,7 +11,7 @@ import { renderToPipeableStream } from "react-dom/server";
 import { StaticRouter } from "react-router-dom/server";
 import { AppFrame } from "../App";
 
-export { ROUTES } from "./routes";
+export { ROUTES, SITEMAP_ROUTES } from "./routes";
 export {
   applyRouteMeta,
   injectApp,
