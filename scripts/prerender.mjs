@@ -29,7 +29,7 @@ const exists = (path) => access(path).then(() => true, () => false);
 
 async function main() {
   const entry = await import(join(DIST_SSR, "entry.js"));
-  const { ROUTES, render, applyRouteMeta, injectApp, neutralizeMedia, renderSitemap, routeToFile } = entry;
+  const { ROUTES, SITEMAP_ROUTES, render, applyRouteMeta, injectApp, neutralizeMedia, renderSitemap, routeToFile } = entry;
 
   const shellPath = join(DIST, "index.html");
   if (!(await exists(shellPath))) {
@@ -52,8 +52,8 @@ async function main() {
     console.log(`  ${route.path.padEnd(22)} → ${routeToFile(route.path)} (${(html.length / 1024).toFixed(0)} kB)`);
   }
 
-  await writeFile(join(DIST, "sitemap.xml"), renderSitemap(ROUTES));
-  console.log(`  sitemap.xml: ${ROUTES.filter((r) => r.sitemap !== false).length} URLs`);
+  await writeFile(join(DIST, "sitemap.xml"), renderSitemap(SITEMAP_ROUTES));
+  console.log(`  sitemap.xml: ${SITEMAP_ROUTES.filter((r) => r.sitemap !== false).length} URLs`);
 
   await rm(DIST_SSR, { recursive: true, force: true });
 }

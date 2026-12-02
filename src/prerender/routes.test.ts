@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { PROJECT_DETAILS } from "@/data/projectDetails";
 import { HOME_DESCRIPTION, HOME_TITLE } from "@/lib/siteMeta";
 import { canonicalUrl, renderSitemap } from "./html";
-import { ROUTES } from "./routes";
+import { ROUTES, SITEMAP_ROUTES } from "./routes";
 
 describe("prerender routes", () => {
   it("has one route per case study, each with its own title, description and share image", () => {
@@ -33,11 +33,10 @@ describe("prerender routes", () => {
     }
   });
 
-  it("lists every case study in the sitemap", () => {
-    const xml = renderSitemap(ROUTES);
-    for (const doc of Object.values(PROJECT_DETAILS)) {
-      expect(xml).toContain(`<loc>https://www.malikzhang.com/project/${doc.slug}</loc>`);
-    }
+  it("lists only this host's own pages in the sitemap", () => {
+    const xml = renderSitemap(SITEMAP_ROUTES);
+    const locs = [...xml.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]);
+    expect(locs).toEqual(["https://v1.malikzhang.com/studio", "https://v1.malikzhang.com/design-system"]);
   });
 
   it("puts Studio and the design system at v1, where www redirects them", () => {
@@ -45,7 +44,6 @@ describe("prerender routes", () => {
       const route = ROUTES.find((r) => r.path === path);
       expect(route && canonicalUrl(route)).toBe(`https://v1.malikzhang.com${path}`);
     }
-    expect(renderSitemap(ROUTES)).toContain("<loc>https://v1.malikzhang.com/studio</loc>");
     const about = ROUTES.find((r) => r.path === "/about");
     expect(about && canonicalUrl(about)).toBe("https://www.malikzhang.com/about");
   });

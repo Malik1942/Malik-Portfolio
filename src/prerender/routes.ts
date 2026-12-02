@@ -55,3 +55,10 @@ export const ROUTES: readonly RouteMeta[] = [
   { path: "/oryne/support", title: ORYNE_SUPPORT_TITLE, description: ORYNE_SUPPORT_DESCRIPTION },
   { path: "/oryne/privacy", title: ORYNE_PRIVACY_TITLE, description: ORYNE_PRIVACY_DESCRIPTION },
 ];
+
+/**
+ * The sitemap at v1.malikzhang.com lists only the pages that live here. The
+ * rest are canonical at www, which has its own sitemap; listing them here
+ * would tie this host to www's results.
+ */
+export const SITEMAP_ROUTES: readonly RouteMeta[] = ROUTES.filter((route) => route.origin === ARCHIVE_ORIGIN);

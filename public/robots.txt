@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://www.malikzhang.com/sitemap.xml
+Sitemap: https://v1.malikzhang.com/sitemap.xml
