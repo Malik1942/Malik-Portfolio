@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { PROJECT_DETAILS } from "@/data/projectDetails";
 import { HOME_DESCRIPTION, HOME_TITLE } from "@/lib/siteMeta";
-import { renderSitemap } from "./html";
+import { canonicalUrl, renderSitemap } from "./html";
 import { ROUTES } from "./routes";
 
 describe("prerender routes", () => {
@@ -38,6 +38,16 @@ describe("prerender routes", () => {
     for (const doc of Object.values(PROJECT_DETAILS)) {
       expect(xml).toContain(`<loc>https://www.malikzhang.com/project/${doc.slug}</loc>`);
     }
+  });
+
+  it("puts Studio and the design system at v1, where www redirects them", () => {
+    for (const path of ["/studio", "/design-system"]) {
+      const route = ROUTES.find((r) => r.path === path);
+      expect(route && canonicalUrl(route)).toBe(`https://v1.malikzhang.com${path}`);
+    }
+    expect(renderSitemap(ROUTES)).toContain("<loc>https://v1.malikzhang.com/studio</loc>");
+    const about = ROUTES.find((r) => r.path === "/about");
+    expect(about && canonicalUrl(about)).toBe("https://www.malikzhang.com/about");
   });
 
   it("keeps deep links out of the sitemap", () => {

@@ -16,6 +16,8 @@ export interface RouteMeta {
   canonical?: string;
   /** Share image path. Omitted: the site-wide one. */
   image?: string;
+  /** The origin the page is canonical at, when not www (ARCHIVE_ORIGIN). */
+  origin?: string;
   /** Left out of the sitemap when false. */
   sitemap?: boolean;
 }
@@ -51,10 +53,10 @@ const setMeta = (html: string, attr: "name" | "property", key: string, value: st
   replaceOne(html, metaContent(attr, key), `$1${escapeHtml(value)}$2`, `${key} meta`);
 
 /** The absolute URL a route is canonical at. */
-export const canonicalUrl = (route: RouteMeta) => `${SITE_ORIGIN}${route.canonical ?? route.path}`;
+export const canonicalUrl = (route: RouteMeta) => `${route.origin ?? SITE_ORIGIN}${route.canonical ?? route.path}`;
 
 /** The absolute share-image URL for a route. */
-export const imageUrl = (route: RouteMeta) => `${SITE_ORIGIN}${route.image ?? DEFAULT_OG_IMAGE}`;
+export const imageUrl = (route: RouteMeta) => `${route.origin ?? SITE_ORIGIN}${route.image ?? DEFAULT_OG_IMAGE}`;
 
 /** Stamp one route's title, description, canonical and share tags into the shell. */
 export function applyRouteMeta(shell: string, route: RouteMeta): string {
