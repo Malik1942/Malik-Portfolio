@@ -622,7 +622,12 @@ const moodmuse: ProjectDetailSource = {
       figures: [
         { type: "image", src: moodmuseResearchBoard, alt: "Research board: autism prevalence and care statistics over a black-and-white child photo, three purple bar charts on prevalence, emotional challenges, and art-therapy effectiveness, and a comparison of four emotion-detection technologies", full: true },
       ],
-      body: "In the US, one child in 54 is diagnosed with autism, most often between three and five, and mothers carry most of the care. The core difficulties are communication, social interaction, and adapting to change. Families told us what they need: mainstream schools, a reliable medical system, ways to train at home, access to experts.\n\n[[fig:0]]\n\nThe emotional part is the hardest to reach. In the numbers we gathered, roughly half of autistic children struggle to recognize emotions and 70% struggle with social interaction. Art therapy is one of the few interventions that works on exactly this: around 75% show better emotional expression, 65% better regulation.\n\n**The gap wasn't a missing therapy. It was that nobody could tell, while the child was painting, what the painting was about.**",
+      // The prevalence is newer than the source deck's: the CDC's ADDM Network,
+      // 2022 data, published April 2025.
+      // https://www.cdc.gov/autism/data-research/
+      // The research board's worldwide figure, 1 in 127 people, is the WHO's for 2021.
+      // https://www.who.int/news-room/fact-sheets/detail/autism-spectrum-disorders
+      body: "In the US, about one in 31 eight-year-olds has been identified with autism, and mothers carry most of the care. The core difficulties are communication, social interaction, and adapting to change. Families told us what they need: mainstream schools, a reliable medical system, ways to train at home, access to experts.\n\n[[fig:0]]\n\nThe emotional part is the hardest to reach. In the numbers we gathered, roughly half of autistic children struggle to recognize emotions and 70% struggle with social interaction. Art therapy is one of the few interventions that works on exactly this: around 75% show better emotional expression, 65% better regulation.\n\n**The gap wasn't a missing therapy. It was that nobody could tell, while the child was painting, what the painting was about.**",
     },
     {
       id: "research",
