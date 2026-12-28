@@ -35,7 +35,7 @@ import { CardGrid, Chips, ModuleCard, type GridItem } from "./MotiModules";
  * measurement data in ~/Desktop/locant-film/v4/measure, Locant's own capture
  * store, and the Palantir deck (Figma, "Presentation Final v2"). Nothing is
  * rounded up or inferred; where the deck and a source disagree, the source wins
- * (docs/superpowers/specs/2026-10-03-locant-case-study-refine-design.md).
+ * (spec 2026-10-03-locant-case-study-refine-design, kept outside this repo).
  * The shells (ModuleCard, CardGrid, Chips) are MotiModules'.
  * ------------------------------------------------------------------------- */
 
