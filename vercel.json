@@ -1,7 +1,9 @@
 {
   "redirects": [
     { "source": "/oryne/privacy", "destination": "https://oryne.malikzhang.com/privacy", "permanent": true },
-    { "source": "/oryne/privacy/", "destination": "https://oryne.malikzhang.com/privacy", "permanent": true }
+    { "source": "/oryne/privacy/", "destination": "https://oryne.malikzhang.com/privacy", "permanent": true },
+    { "source": "/resume", "destination": "https://www.malikzhang.com/resume", "permanent": true },
+    { "source": "/resume/", "destination": "https://www.malikzhang.com/resume", "permanent": true }
   ],
   "headers": [
     {
