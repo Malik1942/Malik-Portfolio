@@ -1275,7 +1275,7 @@ const locant: ProjectDetailSource = {
     { label: "Made For", value: "Palantir Product Design\nShow & Tell" },
     { label: "Scope", value: "A Spec for Every Version\nInteraction and Visual Design\nSwift App and MCP Server\nSite, Film, and Measurement" },
     { label: "Tools", value: "Swift 6 · AppKit + SwiftUI\nClaude Design · Claude Code · Codex" },
-    { label: "Output", value: "Free and Open Source · v0.9.2\nSigned, Notarized · MIT · Homebrew" },
+    { label: "Output", value: "Free for Individuals · Source\u00a0Available\nHomebrew · Signed, Notarized" },
   ],
   sections: [
     {
@@ -1283,7 +1283,7 @@ const locant: ProjectDetailSource = {
       label: "Intro",
       headline: "A click says which element.\nThe note says what to change.",
       showProjectMeta: true,
-      body: "**Locant is a free, open-source Mac app for pointing a coding agent at the exact element you mean. Click it in any app, type what should change, and the agent gets the element itself: its identifier, its frame, its place in the tree, and a crop.**\n\nI design and build my own apps end to end, and a coding agent does most of the typing. Seeing what was wrong took a second. Describing it took the rest: which screen, which component, where it sits in the tree, and then the change itself, in words the agent would read the way I meant them. That attention went into translation, not design.\n\nI made Locant for Palantir's Product Design Show & Tell. Versions 0.1 to 0.4 were built inside the three-hour window, timer running. Daily use then took it to 0.8.1 in nine days, and a blind test against a screenshot found where it still fell short. One sentence in the payload fixed that.",
+      body: "**Locant is a source-available Mac app, free for individuals, for pointing a coding agent at the exact element you mean. Click it in any app, type what should change, and the agent gets the element itself: its identifier, its frame, its place in the tree, and a crop.**\n\nI design and build my own apps end to end, and a coding agent does most of the typing. Seeing what was wrong took a second. Describing it took the rest: which screen, which component, where it sits in the tree, and then the change itself, in words the agent would read the way I meant them. That attention went into translation, not design.\n\nI made Locant for Palantir's Product Design Show & Tell. Versions 0.1 to 0.4 were built inside the three-hour window, timer running. Daily use then took it to 0.8.1 in nine days, and a blind test against a screenshot found where it still fell short. One sentence in the payload fixed that.",
     },
     {
       id: "highlights",
